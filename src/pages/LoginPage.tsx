@@ -1,14 +1,20 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
+import type { AuthState } from '../types/types';
 import './LoginPage.css';
 
-export default function LoginPage({ onLogin, auth }) {
+interface LoginPageProps {
+    onLogin: () => void;
+    auth: AuthState;
+}
+
+export default function LoginPage({ onLogin, auth }: LoginPageProps) {
     const [isRegister, setIsRegister] = useState(false);
     const [email, setEmail] = useState('');
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [success, setSuccess] = useState('');
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         auth.setError(null);
         setSuccess('');
@@ -23,7 +29,7 @@ export default function LoginPage({ onLogin, auth }) {
                 await auth.login(email, password);
                 onLogin();
             }
-        } catch (err) {
+        } catch {
             // error는 auth hook에서 관리
         }
     };

@@ -1,19 +1,25 @@
-import { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useWebSocket } from '../hooks/useWebSocket';
 import { getNotifications, markAllRead } from '../services/api';
+import type { User, Notification } from '../types/types';
 import './ChatPage.css';
 
-export default function ChatPage({ user, onLogout }) {
+interface ChatPageProps {
+    user: User;
+    onLogout: () => void;
+}
+
+export default function ChatPage({ user, onLogout }: ChatPageProps) {
     const [roomId, setRoomId] = useState('general');
     const [roomInput, setRoomInput] = useState('');
     const [messageInput, setMessageInput] = useState('');
-    const [rooms, setRooms] = useState(['general', 'random', 'dev']);
-    const [notifications, setNotifications] = useState([]);
+    const [rooms, setRooms] = useState<string[]>(['general', 'random', 'dev']);
+    const [notifications, setNotifications] = useState<Notification[]>([]);
     const [unreadCount, setUnreadCount] = useState(0);
     const [showNotifications, setShowNotifications] = useState(false);
     const [showSidebar, setShowSidebar] = useState(true);
 
-    const messagesEndRef = useRef(null);
+    const messagesEndRef = useRef<HTMLDivElement>(null);
     const { messages, sendMessage, status } = useWebSocket(roomId, !!user);
 
     // 메시지 스크롤
@@ -29,7 +35,7 @@ export default function ChatPage({ user, onLogout }) {
                 const data = await getNotifications(user.id);
                 setNotifications(data.notifications || []);
                 setUnreadCount(data.unread_count || 0);
-            } catch (err) {
+            } catch {
                 // 알림 서비스 미연결 시 무시
             }
         };
@@ -38,14 +44,14 @@ export default function ChatPage({ user, onLogout }) {
         return () => clearInterval(interval);
     }, [user]);
 
-    const handleSend = (e) => {
+    const handleSend = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!messageInput.trim()) return;
         sendMessage(messageInput.trim());
         setMessageInput('');
     };
 
-    const handleJoinRoom = (e) => {
+    const handleJoinRoom = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!roomInput.trim()) return;
         const newRoom = roomInput.trim();
@@ -66,7 +72,7 @@ export default function ChatPage({ user, onLogout }) {
         }
     };
 
-    const formatTime = (dateStr) => {
+    const formatTime = (dateStr?: string): string => {
         if (!dateStr) return '';
         const d = new Date(dateStr);
         return d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
@@ -122,7 +128,7 @@ export default function ChatPage({ user, onLogout }) {
                 <div className="sidebar-footer">
                     <div className="user-info">
                         <div className="user-avatar">
-                            {(user?.username || 'U').charAt(0).toUpperCase()}
+                            U
                         </div>
                         <div className="user-details">
                             <div className="user-name">User #{user?.id}</div>
