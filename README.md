@@ -13,24 +13,6 @@ MSA(Microservice Architecture) 기반 실시간 채팅 플랫폼의 프론트엔
 | 인증 | JWT (JSON Web Token) |
 | 코드 품질 | ESLint 9 |
 
-## 프로젝트 구조
-
-```
-src/
-├── pages/            # 페이지 컴포넌트
-│   ├── LoginPage.jsx     # 로그인 / 회원가입 페이지
-│   └── ChatPage.jsx      # 채팅 페이지
-├── hooks/            # 커스텀 React Hooks
-│   ├── useAuth.js        # 인증 상태 관리 (로그인, 회원가입, 로그아웃)
-│   └── useWebSocket.js   # WebSocket 연결 및 실시간 메시지 관리
-├── services/         # API 서비스
-│   └── api.js            # REST API 및 WebSocket 클라이언트
-├── assets/           # 정적 리소스
-├── App.jsx           # 메인 앱 컴포넌트
-├── main.jsx          # 엔트리 포인트
-└── index.css         # 글로벌 스타일
-```
-
 ## 주요 기능
 
 - **JWT 인증** — 로그인 / 회원가입 및 토큰 기반 인증
