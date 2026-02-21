@@ -1,8 +1,8 @@
-# 💬 Chat Platform Frontend
+# Chat Platform Frontend
 
 MSA(Microservice Architecture) 기반 실시간 채팅 플랫폼의 프론트엔드 애플리케이션입니다.
 
-## 🛠 기술 스택
+## 기술 스택
 
 | 구분 | 기술 |
 |------|------|
@@ -13,7 +13,7 @@ MSA(Microservice Architecture) 기반 실시간 채팅 플랫폼의 프론트엔
 | 인증 | JWT (JSON Web Token) |
 | 코드 품질 | ESLint 9 |
 
-## 📁 프로젝트 구조
+## 프로젝트 구조
 
 ```
 src/
@@ -31,7 +31,7 @@ src/
 └── index.css         # 글로벌 스타일
 ```
 
-## ✨ 주요 기능
+## 주요 기능
 
 - **JWT 인증** — 로그인 / 회원가입 및 토큰 기반 인증
 - **실시간 채팅** — WebSocket을 통한 실시간 메시지 송수신
@@ -39,7 +39,7 @@ src/
 - **온라인 사용자** — 채팅방 내 접속 중인 사용자 목록 표시
 - **알림 시스템** — 사용자별 알림 조회 및 읽음 처리
 
-## 🚀 시작하기
+## 시작하기
 
 ### 사전 요구사항
 
@@ -70,7 +70,7 @@ API 서버 주소는 `src/services/api.js`의 `API_BASE` 변수에서 설정합�
 const API_BASE = 'http://localhost/api';
 ```
 
-## 🏗 백엔드 연동
+## 백엔드 연동
 
 이 프론트엔드는 다음 MSA 백엔드 서비스들과 연동됩니다:
 
@@ -80,7 +80,7 @@ const API_BASE = 'http://localhost/api';
 | Chat Service | `/api/chat/*` | 채팅방, 메시지, WebSocket |
 | Notification Service | `/api/notify/*` | 알림 조회 및 읽음 처리 |
 
-## 📜 스크립트
+## 스크립트
 
 | 명령어 | 설명 |
 |--------|------|
